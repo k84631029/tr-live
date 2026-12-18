@@ -215,8 +215,12 @@ function createHttpServer({ cfg, engine, mtx }) {
 
     // CSRF guard for state-changing calls: require same-origin JSON.
     if (method === 'POST') {
+      // Behind a proxy (Codespaces, tunnels) the browser's host arrives in X-Forwarded-Host.
       const origin = req.headers.origin;
-      if (origin && new URL(origin).host !== req.headers.host) return send(res, 403, { ok: false, error: 'bad origin' });
+      const hosts = [req.headers.host, ...String(req.headers['x-forwarded-host'] || '').split(',')].map((h) => (h || '').trim()).filter(Boolean);
+      let originHost = '';
+      try { originHost = origin ? new URL(origin).host : ''; } catch {}
+      if (origin && !hosts.includes(originHost)) return send(res, 403, { ok: false, error: 'bad origin' });
     }
 
     if (p === '/api/logout' && method === 'POST') {
