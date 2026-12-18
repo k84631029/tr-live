@@ -1,0 +1,14 @@
+{
+  "name": "tr-live",
+  "version": "1.0.0",
+  "private": true,
+  "description": "لوحة تحكم للبث المباشر من الجوال والآيباد إلى تيليجرام (MediaMTX + FFmpeg)",
+  "main": "server/index.js",
+  "scripts": {
+    "setup": "node scripts/setup.js",
+    "start": "node server/index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

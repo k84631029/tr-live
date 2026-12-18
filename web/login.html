@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#121110">
+  <title>دخول — TR LIVE</title>
+  <link rel="icon" href="/icon.svg">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+  <main class="login">
+    <section class="slab" aria-hidden="true">
+      <div class="tallyrow"><i></i><i></i><i></i><i></i></div>
+      <div>
+        <div class="big">TR<b>●</b><br>LIVE</div>
+        <p class="sub">غرفة تحكم البث: كاميراتك، قناتك على تيليجرام، وزر واحد بينهم.</p>
+      </div>
+    </section>
+    <section class="formside">
+      <form class="form" id="form" novalidate>
+        <div>
+          <div class="eyebrow">Control room</div>
+          <h1>ادخل لغرفة التحكم</h1>
+        </div>
+        <div class="field">
+          <label for="pw">كلمة المرور</label>
+          <div class="pw">
+            <input id="pw" class="input" type="password" autocomplete="current-password" required autofocus>
+            <button type="button" class="iconbtn" id="peek" aria-label="إظهار كلمة المرور">
+              <svg class="ic" aria-hidden="true"><use href="/icons.svg#i-eye"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="err" id="err" role="alert"></div>
+        <button class="btn primary" id="go" type="submit">دخول</button>
+        <p class="help">نسيتها؟ تلقاها في ملف <code>.env</code> بجانب البرنامج، في سطر <code>ADMIN_PASSWORD</code>.</p>
+      </form>
+    </section>
+  </main>
+  <script src="/js/login.js"></script>
+</body>
+</html>

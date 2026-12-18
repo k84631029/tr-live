@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#121110">
+  <title>الإعدادات — TR LIVE</title>
+  <link rel="icon" href="/icon.svg">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div class="shell">
+  <nav class="nav" aria-label="التنقل">
+    <div class="brand"><span class="wordmark">TR<b>●</b>LIVE</span></div>
+    <a href="/"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-studio"/></svg>الاستوديو</a>
+    <a href="/connect.html"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-devices"/></svg>ربط الأجهزة</a>
+    <a href="/settings.html" aria-current="page"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-settings"/></svg>الإعدادات</a>
+  </nav>
+
+  <main class="page">
+    <header style="margin-bottom:var(--sp-5)">
+      <div class="eyebrow">Settings</div>
+      <h1 class="h1">الإعدادات</h1>
+    </header>
+
+    <div class="settings">
+      <nav class="toc" id="toc" aria-label="أقسام الإعدادات">
+        <a href="#telegram">تيليجرام</a>
+        <a href="#quality">الصورة</a>
+        <a href="#cameras">الكاميرات</a>
+        <a href="#bot">البوت</a>
+        <a href="#account">الحساب</a>
+      </nav>
+
+      <div>
+        <!-- Telegram -->
+        <section class="group" id="telegram">
+          <h2>بيانات البث في تيليجرام</h2>
+          <p>من قناتك: <b>بث مباشر</b> ← <b>البث باستخدام تطبيق آخر</b>. انسخ القيمتين والصقهم هنا.</p>
+          <form class="panel" id="tgForm" autocomplete="off">
+            <div class="field">
+              <label for="tgUrl">عنوان الخادم</label>
+              <input class="input mono" id="tgUrl" placeholder="rtmps://dc4-1.rtmp.t.me/s/" inputmode="url" spellcheck="false">
+            </div>
+            <div class="field">
+              <label for="tgKey">مفتاح البث</label>
+              <div class="input-row">
+                <input class="input mono" id="tgKey" type="password" placeholder="الصق المفتاح هنا" spellcheck="false" autocomplete="new-password">
+                <button class="iconbtn" type="button" id="peekKey" aria-label="إظهار المفتاح"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-eye"/></svg></button>
+              </div>
+              <span class="hint" id="keyHint"></span>
+            </div>
+            <div class="where">
+              <b>بعد ما تشغّل البث من الاستوديو:</b>
+              <ol>
+                <li>ارجع لتيليجرام واضغط <b>«توصيل البث»</b>.</li>
+                <li>لو انكشف المفتاح لأي أحد: اضغط <b>«تعطيل مفتاح البث»</b> في تيليجرام والصق المفتاح الجديد هنا.</li>
+              </ol>
+            </div>
+            <div class="foot">
+              <span class="saved" id="tgSaved"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-check"/></svg>تم الحفظ</span>
+              <button class="btn ghost danger sm" type="button" id="clearKey">حذف المفتاح</button>
+              <button class="btn primary" type="submit">حفظ</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Quality -->
+        <section class="group" id="quality">
+          <h2>الصورة</h2>
+          <p>«نسخ مباشر» يرسل الفيديو كما هو بدون ضغط على الكمبيوتر. «توحيد» يعيد الترميز عشان الكاميرتين يطلعون بنفس المقاس، ويحتاج معالج أقوى.</p>
+          <div class="panel" id="qPanel">
+            <div class="field">
+              <label>طريقة المعالجة</label>
+              <div class="seg" data-key="mode">
+                <button type="button" data-v="copy">نسخ مباشر · خفيف</button>
+                <button type="button" data-v="encode">توحيد الصورة</button>
+              </div>
+            </div>
+            <div id="encodeOpts" style="display:grid;gap:var(--sp-4)">
+              <div class="field">
+                <label>المقاس</label>
+                <div class="seg" data-key="resolution">
+                  <button type="button" data-v="720p">720p</button>
+                  <button type="button" data-v="1080p">1080p</button>
+                  <button type="button" data-v="source">مثل المصدر</button>
+                </div>
+              </div>
+              <div class="field">
+                <label for="br">سرعة الفيديو</label>
+                <div class="range-row">
+                  <input type="range" id="br" min="1000" max="8000" step="250">
+                  <output id="brOut" class="mono"></output>
+                </div>
+                <span class="hint">تأكد أن سرعة الرفع عندك أعلى من هذا الرقم بمرة ونص على الأقل.</span>
+              </div>
+            </div>
+            <div class="field">
+              <label>اتجاه البث</label>
+              <div class="seg" data-key="orientation">
+                <button type="button" data-v="landscape">أفقي</button>
+                <button type="button" data-v="portrait">عمودي</button>
+              </div>
+              <span class="hint">يحدد شاشة «لحظات ونرجع لكم» اللي تظهر أثناء التبديل، والمقاس في وضع التوحيد.</span>
+            </div>
+            <div class="foot">
+              <span class="saved" id="qSaved"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-check"/></svg>تم الحفظ</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Cameras -->
+        <section class="group" id="cameras">
+          <h2>الكاميرات</h2>
+          <p>أسماء تظهر لك في الاستوديو وفي البوت.</p>
+          <form class="panel" id="camForm">
+            <div id="camFields" style="display:grid;gap:var(--sp-4)"></div>
+            <div class="line-row">
+              <div>
+                <div class="t">التبديل التلقائي</div>
+                <div class="d">لو انقطعت الكاميرا اللي على الهواء، ينتقل البث للكاميرا الثانية بعد 3 ثواني.</div>
+              </div>
+              <span class="switch"><input type="checkbox" id="failover" aria-label="التبديل التلقائي"></span>
+            </div>
+            <div class="foot">
+              <span class="saved" id="camSaved"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-check"/></svg>تم الحفظ</span>
+              <button class="btn primary" type="submit">حفظ</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Bot -->
+        <section class="group" id="bot">
+          <h2>بوت التحكم</h2>
+          <p>تحكم بالبث من محادثة في تيليجرام: تشغيل، إيقاف، تبديل الكاميرا، وتنبيهات لما تنقطع كاميرا.</p>
+          <div class="panel">
+            <div class="line-row">
+              <svg class="ic" aria-hidden="true" style="width:24px;height:24px;color:var(--ink-2)"><use href="/icons.svg#i-bot"/></svg>
+              <div>
+                <div class="t" id="botState">—</div>
+                <div class="d" id="botDesc"></div>
+              </div>
+            </div>
+            <div class="where">
+              <b>طريقة التفعيل</b>
+              <ol>
+                <li>من <span class="mono">@BotFather</span> سوِّ بوت جديد وانسخ التوكن.</li>
+                <li>افتح ملف <span class="mono">.env</span> وحطه في <span class="mono">BOT_TOKEN</span>.</li>
+                <li>أعد تشغيل البرنامج، وأرسل <span class="mono">/id</span> للبوت.</li>
+                <li>حط الرقم في <span class="mono">ADMIN_IDS</span> وأعد التشغيل مرة ثانية.</li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <!-- Account -->
+        <section class="group" id="account">
+          <h2>الحساب</h2>
+          <p>كلمة المرور موجودة في ملف <span class="mono">.env</span> بجانب البرنامج. غيّرها هناك ثم أعد التشغيل.</p>
+          <div class="panel danger-zone">
+            <div class="line-row">
+              <div>
+                <div class="t">تسجيل الخروج</div>
+                <div class="d">من هذا الجهاز فقط.</div>
+              </div>
+              <button class="btn danger" type="button" id="logout"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-logout"/></svg>خروج</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+<script src="/js/common.js"></script>
+<script src="/js/settings.js"></script>
+</body>
+</html>

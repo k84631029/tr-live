@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#121110">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>الاستوديو — TR LIVE</title>
+  <link rel="icon" href="/icon.svg">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div class="shell">
+  <nav class="nav" aria-label="التنقل">
+    <div class="brand"><span class="wordmark">TR<b>●</b>LIVE</span></div>
+    <a href="/" aria-current="page"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-studio"/></svg>الاستوديو</a>
+    <a href="/connect.html"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-devices"/></svg>ربط الأجهزة</a>
+    <a href="/settings.html"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-settings"/></svg>الإعدادات</a>
+  </nav>
+
+  <main class="page">
+    <div class="studio">
+      <div class="col-main" style="display:grid;gap:var(--sp-4);min-width:0">
+        <div class="topline">
+          <span class="wordmark">TR<b>●</b>LIVE</span>
+          <span class="air" id="air" data-state="off"><i class="lamp"></i><span id="airText">متوقف</span><span class="tc" id="airTc" hidden></span></span>
+        </div>
+
+        <div id="notices" style="display:grid;gap:var(--sp-2)"></div>
+
+        <div class="monitor" id="monitor">
+          <video id="pgmVideo" muted playsinline autoplay></video>
+          <div class="empty" id="pgmEmpty">
+            <svg class="ic" aria-hidden="true"><use href="/icons.svg#i-cam-off"/></svg>
+            <b>لا توجد صورة بعد</b>
+            <span>افتح Larix على الجوال أو الآيباد وابدأ الإرسال</span>
+          </div>
+          <span class="tag"><span class="pgm">PGM</span><span id="pgmName">—</span></span>
+          <span class="rate" id="pgmRate" hidden></span>
+        </div>
+
+        <div class="bus-head">
+          <span style="font-weight:600;font-size:14px;color:var(--ink-2)">المصادر</span>
+          <button class="preview-toggle" id="previewToggle" type="button"></button>
+        </div>
+        <div class="bus" id="bus" role="group" aria-label="اختيار الكاميرا"></div>
+      </div>
+
+      <div class="dock" id="dock">
+        <button class="onair" id="onair" type="button" data-state="off">
+          <span class="bulb"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-power"/></svg></span>
+          <span class="txt"><span id="onairTitle">ابدأ البث</span><small id="onairSub">إلى قناتك على تيليجرام</small></span>
+          <span class="tc" id="onairTc">00:00:00</span>
+        </button>
+        <div class="confirm" id="confirm" role="alertdialog" aria-label="تأكيد الإيقاف">
+          <span>توقف البث الحين؟ المشاهدين بيشوفون إن البث انتهى.</span>
+          <button class="btn sm ghost" id="cancelStop" type="button">لا</button>
+          <button class="btn sm danger" id="doStop" type="button">إيقاف</button>
+        </div>
+      </div>
+
+      <aside class="col-side" style="display:grid;gap:var(--sp-4)">
+        <div class="readout" id="readout">
+          <div class="row"><span class="k">الوجهة</span><span class="v word" id="rDest">تيليجرام</span></div>
+          <div class="row"><span class="k">الإرسال</span><span class="meter"><i id="rMeter" style="width:0"></i></span><span class="v" id="rOut">—</span></div>
+          <div class="row"><span class="k">الكاميرا على الهواء</span><span class="v word" id="rSrc">—</span></div>
+          <div class="row"><span class="k">معالجة الصورة</span><span class="v word" id="rMode">—</span></div>
+          <div class="row"><span class="k">سيرفر الوسائط</span><span class="v word" id="rMtx">—</span></div>
+        </div>
+
+        <details class="logbox" id="logbox">
+          <summary><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-terminal"/></svg>السجل الفني</summary>
+          <div class="log" id="log" aria-live="off"></div>
+        </details>
+      </aside>
+    </div>
+  </main>
+</div>
+<style>
+  @media (min-width: 1100px) {
+    .studio { grid-template-areas: "main dock" "main side"; grid-template-rows: auto 1fr; }
+    .studio .col-main { grid-area: main; }
+    .studio .dock { grid-area: dock; position: sticky; top: var(--sp-6); }
+    .studio .col-side { grid-area: side; position: static; }
+  }
+</style>
+<script src="/vendor/mediamtx-reader.js"></script>
+<script src="/js/common.js"></script>
+<script src="/js/studio.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#121110">
+  <title>ربط الأجهزة — TR LIVE</title>
+  <link rel="icon" href="/icon.svg">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div class="shell">
+  <nav class="nav" aria-label="التنقل">
+    <div class="brand"><span class="wordmark">TR<b>●</b>LIVE</span></div>
+    <a href="/"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-studio"/></svg>الاستوديو</a>
+    <a href="/connect.html" aria-current="page"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-devices"/></svg>ربط الأجهزة</a>
+    <a href="/settings.html"><svg class="ic" aria-hidden="true"><use href="/icons.svg#i-settings"/></svg>الإعدادات</a>
+  </nav>
+
+  <main class="page connect">
+    <header>
+      <div class="eyebrow">Pair devices</div>
+      <h1 class="h1">اربط الجوال والآيباد</h1>
+      <p class="lede">كل جهاز له رمز. امسحه من داخل تطبيق Larix Broadcaster ويتضبط كل شي تلقائياً.</p>
+    </header>
+
+    <ol class="steps">
+      <li><b>ثبّت Larix Broadcaster</b>مجاني على Google Play وApp Store.</li>
+      <li><b>امسح رمز الجهاز</b>من كاميرا الجوال، أو من Larix: الإعدادات ← Connections ← رمز QR. أو اضغط «افتح في Larix» لو فاتح الصفحة من نفس الجهاز.</li>
+      <li><b>اضغط زر التسجيل الأحمر في Larix</b>وبتشوف الصورة تظهر في الاستوديو خلال ثواني.</li>
+    </ol>
+
+    <section style="display:grid;gap:var(--sp-3)">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:var(--sp-3);flex-wrap:wrap">
+        <div>
+          <h2 style="margin:0;font-size:16px;font-weight:600">عنوان هذا الكمبيوتر</h2>
+          <p style="margin:2px 0 0;color:var(--muted);font-size:13.5px" id="hostHelp">اختر العنوان اللي يقدر الجوال يوصل له.</p>
+        </div>
+      </div>
+      <div class="hosts" id="hosts" role="group" aria-label="العنوان"></div>
+    </section>
+
+    <div class="pair-grid" id="pairs"></div>
+
+    <details class="more">
+      <summary>إعدادات مهمة داخل Larix</summary>
+      <div class="where">
+        <ol>
+          <li>الترميز (Video → Codec): <b>H.264</b> — تيليجرام ما يقبل HEVC.</li>
+          <li>خلّ نفس المقاس على الجهازين (مثلاً 1280×720) عشان التبديل يطلع ناعم.</li>
+          <li>الصوت (Audio → Sample rate): <b>48000</b> إن وُجد.</li>
+          <li>Keyframe frequency: <b>2</b> ثانية.</li>
+        </ol>
+      </div>
+    </details>
+  </main>
+</div>
+<script src="/vendor/qrcode.js"></script>
+<script src="/js/common.js"></script>
+<script src="/js/connect.js"></script>
+</body>
+</html>
