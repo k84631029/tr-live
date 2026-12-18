@@ -18,6 +18,10 @@ function hostList() {
 }
 
 function pickDefaultHost() {
+  if (onlyCam && info.requestHost) {
+    host = info.requestHost;
+    return;
+  }
   const list = hostList();
   if (host && list.some((h) => h.host === host)) return;
   const req = info.requestHost;
@@ -25,6 +29,17 @@ function pickDefaultHost() {
   host = (byReq || list[0] || { host: req || 'localhost' }).host;
 }
 
+const onlyCam = new URLSearchParams(location.search).get('cam');
+const panelPort = location.port || (location.protocol === 'https:' ? '443' : '80');
+
+function rtmpServer(cam) {
+  return `rtmp://${host}:${info.ports.rtmp}/${cam.id}`;
+}
+function setupPageUrl(cam) {
+  // Opened on the phone itself (after scanning), where copy buttons are handy.
+  const port = panelPort === '80' || panelPort === '443' ? '' : `:${panelPort}`;
+  return `${location.protocol}//${host}${port}/connect.html?cam=${encodeURIComponent(cam.id)}`;
+}
 function srtUrl() {
   return `srt://${host}:${info.ports.srt}`;
 }
@@ -34,25 +49,8 @@ function streamId(cam) {
 function rtmpUrl(cam) {
   return `rtmp://${host}:${info.ports.rtmp}/${cam.id}?user=${info.publishUser}&pass=${info.publishKey}`;
 }
-function larixLink(cam) {
-  const e = encodeURIComponent;
-  return (
-    'larix://set/v1?' +
-    [
-      `conn[][url]=${e(srtUrl())}`,
-      `conn[][name]=${e('TR LIVE · ' + cam.label)}`,
-      'conn[][overwrite]=on',
-      'conn[][active]=on',
-      'conn[][mode]=va',
-      'conn[][srtmode]=c',
-      'conn[][srtlatency]=500',
-      `conn[][srtstreamid]=${e(streamId(cam))}`,
-    ].join('&')
-  );
-}
-
 function qrSvg(text) {
-  const q = qrcode(0, 'L');
+  const q = qrcode(0, 'M');
   q.addData(text);
   q.make();
   return q.createSvgTag({ cellSize: 4, margin: 0, scalable: true, alt: 'رمز ربط Larix' });
@@ -90,29 +88,35 @@ function renderHosts() {
 }
 
 function renderPairs() {
-  $('pairs').innerHTML = info.cameras
-    .map((cam, i) => {
+  const cams = onlyCam ? info.cameras.filter((c) => c.id === onlyCam) : info.cameras;
+  $('pairs').innerHTML = cams
+    .map((cam) => {
       const st = state && state.cams.find((c) => c.id === cam.id);
       const online = st && st.online;
       const ic = /آيباد|ipad|تابلت/i.test(cam.label) ? 'tablet' : 'phone';
+      const i = info.cameras.indexOf(cam);
       return `<article class="pair">
         <div class="pair-head">
           ${icon(ic)}
           <h3>${esc(cam.label)}</h3>
           <span class="st"><i class="dot${online ? ' on' : ''}"></i>${online ? `متصل · <span class="mono">${kbps(st.kbps)}</span>` : 'غير متصل'}</span>
         </div>
-        <div class="pair-body">
-          <div>
-            <div class="qr">${qrSvg(larixLink(cam))}</div>
-            <div class="qr-cap">امسحه من الجهاز رقم ${i + 1}</div>
-          </div>
+        <div class="pair-body${onlyCam ? ' solo' : ''}">
+          ${onlyCam ? '' : `<div>
+            <div class="qr">${qrSvg(setupPageUrl(cam))}</div>
+            <div class="qr-cap">امسحه بكاميرا الجهاز رقم ${i + 1}</div>
+          </div>`}
           <div class="kv">
-            <a class="btn" href="${esc(larixLink(cam))}">${icon('external')}افتح في Larix</a>
-            ${line('URL (SRT)', srtUrl())}
-            ${line('Stream ID', streamId(cam))}
+            <div class="app-label">PRISM Live Studio · أو أي تطبيق فيه Custom RTMP</div>
+            ${line('Server / RTMP URL', rtmpServer(cam))}
+            ${line('Stream key', info.publishKey)}
             <details class="more">
-              <summary>بدلاً من SRT: رابط RTMP</summary>
-              ${line('URL (RTMP)', rtmpUrl(cam))}
+              <summary>Larix Screencaster (SRT)</summary>
+              <div class="kv">
+                ${line('URL', srtUrl())}
+                ${line('Stream ID', streamId(cam))}
+                <p class="hint" style="margin:0;font-size:12.5px;color:var(--faint)">نسخة الآيفون والآيباد المجانية توقف بعد 5 دقائق.</p>
+              </div>
             </details>
           </div>
         </div>
@@ -123,6 +127,10 @@ function renderPairs() {
 }
 
 (async () => {
+  if (onlyCam) {
+    $('hostSection').hidden = true;
+    $('allLink').hidden = false;
+  }
   info = await api('/api/connect-info');
   pickDefaultHost();
   renderHosts();

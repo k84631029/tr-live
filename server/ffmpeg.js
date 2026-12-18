@@ -6,7 +6,7 @@ const { log } = require('./util');
 /** Hide stream keys in anything we print. */
 function redact(text) {
   return String(text)
-    .replace(/(rtmps?:\/\/[^\s/]+\/[^\s/]+\/)[^\s'"]+/gi, '$1••••')
+    .replace(/((?:rtmps?|rtsp):\/\/[^\s/]+\/[^\s/]+\/)[^\s'"]+/gi, '$1••••')
     .replace(/(streamid=[^:\s]+:[^:\s]+:[^:\s]+:)[^\s&'"]+/gi, '$1••••');
 }
 

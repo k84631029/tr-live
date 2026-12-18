@@ -143,10 +143,17 @@ function createHttpServer({ cfg, engine, mtx }) {
       case 'pprof':
         ok = fromLocal;
         break;
-      case 'publish':
-        if (b.path === 'program') ok = fromLocal;
-        else ok = camIds.includes(b.path) && (fromLocal || safeEqual(b.password || '', cfg.secrets.publishKey));
+      case 'publish': {
+        if (b.path === 'program') {
+          ok = fromLocal;
+          break;
+        }
+        // "cam1" + password, or "cam1/<key>" (Server + Stream key style apps).
+        const [camId, pathKey, extra] = String(b.path || '').split('/');
+        const key = pathKey !== undefined ? pathKey : b.password || '';
+        ok = camIds.includes(camId) && extra === undefined && (fromLocal || safeEqual(key, cfg.secrets.publishKey));
         break;
+      }
       case 'read':
         if (fromLocal) ok = true;
         else ok = b.protocol === 'webrtc' && validPreviewToken(b.token || b.password);
@@ -155,7 +162,7 @@ function createHttpServer({ cfg, engine, mtx }) {
         ok = false;
     }
     if (!ok && b.action === 'publish' && !fromLocal) {
-      log('auth', `رفض نشر على "${b.path}" من ${b.ip} (${b.protocol}) — تأكد من مفتاح النشر`, 'error');
+      log('auth', `رفض نشر على "${String(b.path || '').split('/')[0]}" من ${b.ip} (${b.protocol}) — تأكد من مفتاح النشر`, 'error');
     }
     return send(res, ok ? 200 : 401, ok ? '' : 'unauthorized');
   }

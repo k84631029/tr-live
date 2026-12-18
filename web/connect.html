@@ -21,17 +21,17 @@
   <main class="page connect">
     <header>
       <div class="eyebrow">Pair devices</div>
-      <h1 class="h1">اربط الجوال والآيباد</h1>
-      <p class="lede">كل جهاز له رمز. امسحه من داخل تطبيق Larix Broadcaster ويتضبط كل شي تلقائياً.</p>
+      <h1 class="h1">اربط شاشة الجوال والآيباد</h1>
+      <p class="lede">كل جهاز يبث شاشته لهذا الكمبيوتر، والاستوديو يختار أي شاشة تطلع في تيليجرام.</p>
     </header>
 
     <ol class="steps">
-      <li><b>ثبّت Larix Broadcaster</b>مجاني على Google Play وApp Store.</li>
-      <li><b>امسح رمز الجهاز</b>من كاميرا الجوال، أو من Larix: الإعدادات ← Connections ← رمز QR. أو اضغط «افتح في Larix» لو فاتح الصفحة من نفس الجهاز.</li>
-      <li><b>اضغط زر التسجيل الأحمر في Larix</b>وبتشوف الصورة تظهر في الاستوديو خلال ثواني.</li>
+      <li><b>ثبّت PRISM Live Studio</b>مجاني على Google Play وApp Store، ويبث الشاشة بدون حد للوقت.</li>
+      <li><b>امسح رمز الجهاز بكاميرا الجوال</b>تفتح لك هذي الصفحة على الجوال نفسه، وفيها زر نسخ لكل خانة.</li>
+      <li><b>في PRISM اختر «Screen» ثم «Custom RTMP»</b>الصق الخادم (Server) والمفتاح (Stream key)، وابدأ البث.</li>
     </ol>
 
-    <section style="display:grid;gap:var(--sp-3)">
+    <section id="hostSection" style="display:grid;gap:var(--sp-3)">
       <div style="display:flex;align-items:baseline;justify-content:space-between;gap:var(--sp-3);flex-wrap:wrap">
         <div>
           <h2 style="margin:0;font-size:16px;font-weight:600">عنوان هذا الكمبيوتر</h2>
@@ -42,15 +42,17 @@
     </section>
 
     <div class="pair-grid" id="pairs"></div>
+    <a href="/connect.html" id="allLink" hidden style="color:var(--muted);font-size:14px">عرض كل الأجهزة</a>
 
     <details class="more">
-      <summary>إعدادات مهمة داخل Larix</summary>
+      <summary>إعدادات تخلي الصورة أوضح</summary>
       <div class="where">
         <ol>
-          <li>الترميز (Video → Codec): <b>H.264</b> — تيليجرام ما يقبل HEVC.</li>
-          <li>خلّ نفس المقاس على الجهازين (مثلاً 1280×720) عشان التبديل يطلع ناعم.</li>
-          <li>الصوت (Audio → Sample rate): <b>48000</b> إن وُجد.</li>
-          <li>Keyframe frequency: <b>2</b> ثانية.</li>
+          <li>الدقة <b>720p</b>، والسرعة (Bitrate) من <b>2500</b> إلى <b>4000</b> kbps.</li>
+          <li>الترميز <b>H.264</b>، لأن HEVC يستهلك معالج الكمبيوتر أكثر.</li>
+          <li>اقلب الجوال <b>أفقي</b> قبل ما تبدأ لو بتبث لعبة.</li>
+          <li>صوت اللعبة: في الآيفون والآيباد يُلتقط تلقائياً. في الأندرويد بعض الألعاب تمنع تسجيل صوتها، فشغّل المايك لو احتجت.</li>
+          <li>نسخة PRISM المجانية ممكن تضيف علامة مائية، وتقدر تشيلها من إعدادات التطبيق.</li>
         </ol>
       </div>
     </details>

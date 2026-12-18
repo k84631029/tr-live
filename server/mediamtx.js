@@ -43,9 +43,11 @@ function ensureSlate(orientation) {
  */
 function buildYaml(cfg, slateFile) {
   const p = cfg.ports;
+  // Each camera accepts "camX" (SRT / RTMP with ?user&pass) and "camX/<key>"
+  // (apps that only offer "Server" + "Stream key" fields, e.g. PRISM).
   const cams = cfg.cameras
     .map(
-      (c) => `  ${c.id}:
+      (c) => `  "~^${c.id}(/[^/]+)?$":
     source: publisher`
     )
     .join('\n');
@@ -140,7 +142,10 @@ class MediaMTX extends EventEmitter {
         // Keep the console readable: only warnings, errors and publish events.
         if (/ (WAR|ERR) |is publishing|closed|listener opened/.test(line)) {
           const level = / ERR /.test(line) ? 'error' : 'info';
-          log('mediamtx', line.replace(/^\d{4}\/\d\d\/\d\d \d\d:\d\d:\d\d /, ''), level);
+          const clean = line
+            .replace(/^\d{4}\/\d\d\/\d\d \d\d:\d\d:\d\d /, '')
+            .replace(/(path '[^'/]+)\/[^']+'/g, "$1/••••'"); // hide keys sent as path segments
+          log('mediamtx', clean, level);
         }
       }
     };
@@ -209,10 +214,15 @@ class MediaMTX extends EventEmitter {
       const changed = JSON.stringify(next) !== JSON.stringify(this.paths);
       const prevPaths = this.paths;
       this.paths = next;
-      for (const name of new Set([...Object.keys(prevPaths), ...Object.keys(next)])) {
-        const was = !!(prevPaths[name] && prevPaths[name].online);
-        const is = !!(next[name] && next[name].online);
-        if (was !== is) this.emit('path', name, is, next[name]);
+      const onlineIds = (paths) => {
+        const set = new Set();
+        for (const p of Object.values(paths)) if (p.online) set.add(p.name.split('/')[0]);
+        return set;
+      };
+      const was = onlineIds(prevPaths);
+      const is = onlineIds(next);
+      for (const id of new Set([...was, ...is])) {
+        if (was.has(id) !== is.has(id)) this.emit('path', id, is.has(id));
       }
       if (changed) this.emit('update', this.paths);
     } catch (err) {
@@ -221,8 +231,13 @@ class MediaMTX extends EventEmitter {
     }
   }
 
-  path(name) {
-    return this.paths[name] || { name, online: false, tracks: [], kbps: 0, readers: 0 };
+  /** Path for a camera id: "cam1" or "cam1/<key>", preferring one that is online. */
+  path(id) {
+    if (this.paths[id] && this.paths[id].online) return this.paths[id];
+    for (const p of Object.values(this.paths)) {
+      if (p.online && p.name.startsWith(id + '/')) return p;
+    }
+    return this.paths[id] || { name: id, online: false, tracks: [], kbps: 0, readers: 0 };
   }
 }
 

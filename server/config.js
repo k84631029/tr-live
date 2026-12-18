@@ -60,10 +60,12 @@ const DEFAULT_SETTINGS = {
     key: process.env.TG_STREAM_KEY || '',
   },
   quality: {
-    mode: 'copy', // copy = no video re-encode (light) | encode = unify all cameras
-    resolution: '720p', // used in encode mode
+    // encode = one consistent picture even when a phone (20:9) and an iPad (4:3)
+    // take turns; copy = no video re-encode (lightest, needs matching sources).
+    mode: 'encode',
+    resolution: '720p',
     orientation: 'landscape', // landscape | portrait
-    videoBitrate: 3500, // kbps, encode mode
+    videoBitrate: 4000, // kbps, encode mode
   },
   autoFailover: false,
   camLabels: {},

@@ -186,7 +186,11 @@ class Engine extends EventEmitter {
     }
 
     // Switcher: active camera -> program.
-    if (this.switcher && this.switcher.cam !== active) {
+    const activePath = this.mtx.path(active).name;
+    if (this.switcher && this.switcher.path !== activePath && activeOnline) {
+      this.stopSwitcher();
+      this.startSwitcher(active);
+    } else if (this.switcher && this.switcher.cam !== active) {
       // Start the new camera right away: MediaMTX lets the new publisher take
       // over "program", so the gap is only the new feed's start-up time.
       this.stopSwitcher();
@@ -229,12 +233,12 @@ class Engine extends EventEmitter {
     this.notice = '';
     if (!encode && video && video !== 'H264') {
       encode = true;
-      this.notice = `الكاميرا ترسل ${video}. تيليجرام يحتاج H.264، فتم التحويل تلقائياً (يستهلك المعالج). الأفضل تغيير الترميز في Larix إلى H.264.`;
+      this.notice = `الكاميرا ترسل ${video}. تيليجرام يحتاج H.264، فتم التحويل تلقائياً (يستهلك المعالج). الأفضل تغيير الترميز في تطبيق البث إلى H.264.`;
     }
     const rtsp = (name) => `rtsp://127.0.0.1:${this.cfg.ports.rtsp}/${name}`;
     const args = ['-hide_banner', '-nostdin', '-loglevel', 'warning', '-stats', '-stats_period', '1'];
     // Small probe window: MediaMTX already describes the tracks, so start fast.
-    args.push('-rtsp_transport', 'tcp', '-probesize', '500000', '-analyzeduration', '1000000', '-i', rtsp(cam));
+    args.push('-rtsp_transport', 'tcp', '-probesize', '500000', '-analyzeduration', '1000000', '-i', rtsp(p.name));
     if (!hasAudio) args.push('-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo');
     args.push('-map', '0:v:0', '-map', hasAudio ? '0:a:0' : '1:a:0');
 
@@ -268,7 +272,7 @@ class Engine extends EventEmitter {
   startSwitcher(cam) {
     const { args, mode } = this.switcherArgs(cam);
     const job = new FfmpegJob('switcher', this.ffmpeg, args);
-    this.switcher = { job, cam, mode };
+    this.switcher = { job, cam, mode, path: this.mtx.path(cam).name };
     job.on('stats', () => this.changed());
     job.on('exit', ({ code, ranMs, stopped }) => {
       if (this.switcher && this.switcher.job === job) this.switcher = null;
@@ -342,6 +346,7 @@ class Engine extends EventEmitter {
       const p = this.mtx.path(c.id);
       return {
         id: c.id,
+        path: p.name,
         label: this.label(c.id),
         online: !!p.online,
         kbps: p.kbps || 0,

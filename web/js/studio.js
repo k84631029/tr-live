@@ -54,7 +54,7 @@ function syncPreviews() {
     for (const c of state.cams) {
       if (c.online) {
         const v = document.querySelector(`.key[data-id="${c.id}"] video`);
-        if (v) want.set(c.id, v);
+        if (v) want.set(c.path || c.id, v);
       }
     }
   }
@@ -200,7 +200,7 @@ function renderNotices() {
   }
   if (s.program.notice) warn(esc(s.program.notice));
   if (s.system.mediamtx && !s.cams.some((c) => c.online)) {
-    warn('ما فيه كاميرا متصلة. <a href="/connect.html">اربط جوالك أو الآيباد</a> بمسح الرمز من تطبيق Larix.');
+    warn('ما فيه جهاز متصل. <a href="/connect.html">اربط شاشة الجوال أو الآيباد</a>.');
   }
   const html = n.join('');
   if ($('notices').innerHTML !== html) $('notices').innerHTML = html;
